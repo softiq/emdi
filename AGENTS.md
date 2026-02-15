@@ -1,89 +1,89 @@
 # AGENTS.md
 
-## 1. Syfte
-EMDI ar en webbapp for att lara ut Markdown genom att skriva i en editor och se realtidsrendering bredvid. Appen ska vara enkel att forsta, snabb att anvanda och latt att bygga ut.
+## 1. Purpose
+EMDI is a web app for learning Markdown by writing in an editor and seeing real-time rendering side by side. The app should be easy to understand, fast to use, and easy to extend.
 
-Primart mal i v1:
-1. Trana pa Markdown-syntax (CommonMark + GFM).
-2. Visa direkt resultat i preview.
-3. Ge kursliknande innehall via en valbar toppanel med lektioner.
+Primary goals in v1:
+1. Teach Markdown syntax (CommonMark + GFM).
+2. Show immediate output in preview.
+3. Provide course-like guidance through an optional top lesson panel.
 
-## 2. Produktscope
+## 2. Product Scope
 In scope (v1):
 1. React + Vite + TypeScript (SPA).
-2. Vanster editor, hoger preview i desktop; Edit/Preview-switch i mobil.
-3. Toppanel med lektioner (kan visas/doljas).
-4. Dragbara handtag for layout:
-5. Horisontellt handtag mellan toppanel och workspace.
-6. Vertikalt handtag mellan editor och preview.
-7. Dubbelklick pa handtag nollstaller respektive split till 50/50.
-8. Editor-actions: `Copy MD`, `Copy TXT`, `Save .md`, `Save .txt`, `Clear`.
-9. Lokal persistens med `localStorage` for editorinnehall, vald lektion och split-storlekar.
-10. Engelskt UI och engelskt kursinnehall.
+2. Left editor and right preview on desktop, Edit/Preview switch on mobile.
+3. Top panel with lessons (show/hide).
+4. Draggable layout handles:
+5. Horizontal handle between top panel and workspace.
+6. Vertical handle between editor and preview.
+7. Double-click on a handle resets that split to 50/50.
+8. Editor actions: `Copy MD`, `Copy TXT`, `Save .md`, `Save .txt`, `Clear`.
+9. Local persistence with `localStorage` for editor content, selected lesson, and split sizes.
+10. English UI and English lesson content.
 
 Out of scope (v1):
-1. Backend, inloggning, databas.
-2. Realtidssynk mellan anvandare.
-3. HTML-kurslage eller andra format (kan komma senare).
+1. Backend, authentication, database.
+2. Multi-user real-time sync.
+3. HTML training mode or other formats (may come later).
 
-## 3. Tekniska principer
-1. Hall implementationen enkel och datadriven.
-2. Foredra tydliga TypeScript-typer framfor implicit logik.
-3. Behall en liten komponentyta med tydliga ansvar.
-4. Undvik nya beroenden om befintlig kod klarar behovet.
-5. Sakerhet forst: ingen osanerad HTML-rendering i Markdown-preview.
+## 3. Technical Principles
+1. Keep implementation simple and data-driven.
+2. Prefer explicit TypeScript types over implicit behavior.
+3. Keep components small with clear responsibilities.
+4. Avoid adding dependencies unless existing code cannot reasonably solve the need.
+5. Security first: do not enable unsanitized raw HTML rendering in Markdown preview.
 
-## 4. Arkitektur och nyckelfiler
-- App-state och huvudsakligt beteende: `src/App.tsx`
-- Stil och layout: `src/App.css`
-- Lektioner/innehall: `src/data/lessons.ts`
-- Topppanel: `src/components/TopLearningPanel.tsx`
-- Lektionlista: `src/components/LessonList.tsx`
-- Lektiondetalj: `src/components/LessonDetail.tsx`
+## 4. Architecture and Key Files
+- App state and core behavior: `src/App.tsx`
+- Styling and layout: `src/App.css`
+- Lesson content: `src/data/lessons.ts`
+- Top panel container: `src/components/TopLearningPanel.tsx`
+- Lesson list: `src/components/LessonList.tsx`
+- Lesson detail: `src/components/LessonDetail.tsx`
 - Editor: `src/components/EditorPane.tsx`
 - Preview: `src/components/PreviewPane.tsx`
-- Plain text-extraktion: `src/utils/plainTextFromPreview.ts`
-- LocalStorage-hjalpare: `src/utils/storage.ts`
-- Delade typer: `src/types.ts`
+- Plain-text extraction: `src/utils/plainTextFromPreview.ts`
+- LocalStorage helpers: `src/utils/storage.ts`
+- Shared types: `src/types.ts`
 
-## 5. Beteenden som inte far brytas
-1. Toppanelen ar oppen som standard vid ny sidladdning.
-2. Lektionbyte ska inte auto-skriva over editorinnehall.
-3. `Load example` ar explicit overskrivning och ska varna vid befintlig text.
-4. Editorinnehall autosparas i `localStorage`.
-5. Sparat innehall laddas vid aterbesok.
-6. Preview ska uppdateras live nar anvandaren skriver.
-7. `Copy MD` kopierar exakt ra editortext.
-8. `Copy TXT` ska efterlikna renderat resultat sa langt mojligt.
-9. `Save .md` ska exportera ra Markdown till fil.
-10. `Save .txt` ska exportera plain text till fil.
-11. `Clear` ska tappa editorn och behalla appens ovriga state.
-12. Bada splitters ska kunna dras och dubbelklickas for reset till 50/50.
-13. Split-storlekar ska sparas i `localStorage`.
-14. Mobilvy ska vara anvandbar via tydlig Edit/Preview-switch.
-15. App-shell ska fylla viewport och undvika global page-scroll.
-16. Scroll far ske inne i respektive container.
+## 5. Behaviors That Must Not Break
+1. The top panel is open by default on first load.
+2. Switching lessons must not auto-overwrite editor content.
+3. `Load example` is explicit overwrite and warns when editor already has content.
+4. Editor content auto-saves to `localStorage`.
+5. Saved content restores on return.
+6. Preview updates live while typing.
+7. `Copy MD` copies exact raw editor text.
+8. `Copy TXT` should match rendered output as closely as possible.
+9. `Save .md` exports raw Markdown to file.
+10. `Save .txt` exports plain text to file.
+11. `Clear` empties the editor while preserving other app state.
+12. Both splitters must support drag and double-click reset to 50/50.
+13. Split sizes must persist in `localStorage`.
+14. Mobile mode must remain usable through Edit/Preview switch.
+15. The app shell should fill the viewport and avoid global page scroll.
+16. Scrolling should happen inside containers, not at page level.
 
-## 6. Kodstandard
-1. Skriv i TypeScript med `strict`-tank.
-2. Foredra funktionella React-komponenter.
-3. Hall komponenter sma och fokuserade.
-4. Namnge variabler efter domanbeteende, inte UI-detaljer.
-5. Undvik hardkodade magic values; centralisera vid behov.
-6. Lagg endast till kommentarer nar kodens avsikt annars ar oklar.
-7. Anvand ASCII i kod och dokumentation om inget annat krav finns.
+## 6. Coding Standards
+1. Use TypeScript with strict mindset.
+2. Prefer functional React components.
+3. Keep components focused and small.
+4. Name variables after domain behavior, not visual implementation details.
+5. Avoid magic values; centralize when practical.
+6. Add comments only when intent is not obvious from code.
+7. Use ASCII in code and docs unless a strong reason requires otherwise.
 
-## 7. UI/UX och tillganglighet
-1. Alla klickbara element ska vara `button` eller semantiskt korrekt element.
-2. Ge labels/aria-attribut dar det behovs.
-3. Hall tydliga fokusstater och kontrast.
-4. Tydlig feedback pa kopiering (ex. "Copied").
-5. Splitters ska vara keyboard-justerbara och ha `role="separator"`.
-6. Responsivitet ar ett krav, inte en bonus.
+## 7. UI/UX and Accessibility
+1. Use semantic interactive elements (`button` etc.) for clickable controls.
+2. Add labels and ARIA attributes where needed.
+3. Maintain visible focus states and adequate contrast.
+4. Provide clear action feedback (for example `Copied`).
+5. Splitters should be keyboard-adjustable and use `role="separator"`.
+6. Responsive behavior is required, not optional.
 
-## 8. Data och innehall
-1. Lektioner lagras lokalt i `src/data/lessons.ts`.
-2. Varje lektion ska innehalla:
+## 8. Data and Content
+1. Lessons are stored locally in `src/data/lessons.ts`.
+2. Each lesson must include:
 3. `id`
 4. `title`
 5. `summary`
@@ -91,61 +91,61 @@ Out of scope (v1):
 7. `exampleMarkdown`
 8. `exercisePrompt`
 9. `starterMarkdown`
-10. Nya lektioner ska folja samma struktur och sprakniva (engelska i v1).
+10. New lessons should follow the same structure and English style used in v1.
 
-## 9. Lagring (localStorage)
+## 9. Local Storage Keys
 1. `emdi.editor.markdown`
 2. `emdi.selectedLessonId`
 3. `emdi.layout.topPanelPercent`
 4. `emdi.layout.editorPercent`
 
-## 10. Sakerhet
-1. Aktivera inte raw HTML-rendering utan uttryckligt produktbeslut.
-2. Inga hemligheter/API-nycklar i repo.
-3. Validera externa URL:er i UI-floden om ny funktionalitet tillkommer.
+## 10. Security
+1. Do not enable raw HTML rendering without explicit product decision.
+2. Do not commit secrets or API keys.
+3. Validate external URL flows if new features add URL handling.
 
-## 11. Git och repo-hygien
-1. Folj `.gitignore`.
-2. Commita inte `node_modules`, `dist`, cache eller build-artifacts.
-3. Commita kallkod, config och dokumentation.
+## 11. Git and Repository Hygiene
+1. Follow `.gitignore`.
+2. Do not commit `node_modules`, `dist`, caches, or build artifacts.
+3. Commit source code, configuration, and documentation.
 
-## 12. Arbetsflode for agenter
-1. Las denna fil forst.
-2. Forstahandsval: small, targeted changes.
-3. Verifiera alltid med build/test efter andringar.
-4. Rapportera vad som andrats, varfor, och hur det verifierats.
-5. Om information saknas for ett viktigt beslut: stall en fraga i taget.
+## 12. Agent Workflow
+1. Read this file first.
+2. Prefer small, targeted changes.
+3. Always verify with build/test after code changes.
+4. Report what changed, why it changed, and how it was verified.
+5. If critical information is missing for a decision, ask one question at a time.
 
-## 13. Kommandon
-Installera beroenden:
+## 13. Commands
+Install dependencies:
 ```bash
 npm install
 ```
 
-Starta utvecklingsserver:
+Start dev server:
 ```bash
 npm run dev
 ```
 
-Bygg produktion:
+Build production:
 ```bash
 npm run build
 ```
 
-Forhandsgranska build:
+Preview build:
 ```bash
 npm run preview
 ```
 
 ## 14. Definition of Done
-En andring ar klar nar:
-1. Funktionellt krav ar uppfyllt.
-2. Inga regressionsfel i huvudfloden (skriva, preview, lektionsval, kopiera, exportera, clear, resize, mobilswitch).
-3. `npm run build` passerar.
-4. Kod foljer denna AGENTS.md.
-5. Dokumentation uppdateras om beteende/struktur andrats.
+A change is done when:
+1. Functional requirements are met.
+2. No regressions in core flow (write, preview, lesson selection, copy, export, clear, resize, mobile switch).
+3. `npm run build` passes.
+4. Code follows this AGENTS.md.
+5. Documentation is updated if behavior or structure changed.
 
-## 15. Framtida utbyggnad (riktning)
-1. Hall lektionsmodellen generell sa fler format kan laggas till senare.
-2. Om nytt format (ex. HTML) tillkommer, gor det som separat "mode" med egen parser/render-policy.
-3. Separera innehallsdata fran presentationslogik fortsatt konsekvent.
+## 15. Future Direction
+1. Keep lesson model generic so additional formats can be added later.
+2. If a new format (for example HTML) is added, implement it as a separate mode with its own parser/render policy.
+3. Continue separating content data from presentation logic.
