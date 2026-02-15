@@ -1,0 +1,470 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root {
+  --bg-page: #f2f2eb;
+  --bg-surface: #ffffff;
+  --bg-muted: #f8f9f2;
+  --bg-panel: linear-gradient(135deg, #e6f5d8 0%, #fff8dd 100%);
+  --text-main: #132012;
+  --text-soft: #44513f;
+  --border: #c6d0c0;
+  --accent: #1c7c3a;
+  --accent-contrast: #f7fff9;
+  --shadow: 0 10px 30px rgba(23, 39, 20, 0.08);
+  --radius: 14px;
+  --splitter-size: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  background: radial-gradient(circle at 10% 10%, #fbffe9 0%, var(--bg-page) 42%);
+  color: var(--text-main);
+  font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+  overflow: hidden;
+}
+
+body.is-row-resizing,
+body.is-row-resizing * {
+  cursor: row-resize !important;
+  user-select: none;
+}
+
+body.is-col-resizing,
+body.is-col-resizing * {
+  cursor: col-resize !important;
+  user-select: none;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.2;
+}
+
+pre,
+code,
+textarea {
+  font-family: 'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+.app-shell {
+  width: 100vw;
+  height: 100dvh;
+  padding: 0.75rem;
+  overflow: hidden;
+}
+
+.resizable-layout {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: 50% var(--splitter-size) calc(50% - var(--splitter-size));
+}
+
+.resizable-layout.panel-collapsed {
+  grid-template-rows: auto 1fr;
+}
+
+.splitter {
+  position: relative;
+  background: #e3eadf;
+  border: 1px solid #becab9;
+  z-index: 5;
+}
+
+.splitter::after {
+  content: '';
+  position: absolute;
+  border-radius: 999px;
+  background: #a6b8a4;
+  opacity: 0.85;
+}
+
+.splitter:focus-visible {
+  outline: 2px solid #3a7f4b;
+  outline-offset: -2px;
+}
+
+.splitter-horizontal {
+  height: var(--splitter-size);
+  cursor: row-resize;
+  border-left: 0;
+  border-right: 0;
+}
+
+.splitter-horizontal::after {
+  inset: 2px 35%;
+}
+
+.splitter-vertical {
+  width: var(--splitter-size);
+  cursor: col-resize;
+  border-top: 0;
+  border-bottom: 0;
+}
+
+.splitter-vertical::after {
+  inset: 35% 2px;
+}
+
+.top-panel {
+  min-height: 0;
+  height: 100%;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.top-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border);
+}
+
+.top-panel-header h1 {
+  font-size: 1.35rem;
+  letter-spacing: 0.03em;
+}
+
+.top-panel-content {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(220px, 280px) 1fr;
+}
+
+.panel-title {
+  font-size: 1.05rem;
+  margin-bottom: 0.9rem;
+}
+
+.lesson-list {
+  min-height: 0;
+  overflow: auto;
+  border-right: 1px solid var(--border);
+  background: var(--bg-muted);
+  padding: 1rem;
+}
+
+.lesson-list ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.lesson-item {
+  width: 100%;
+  text-align: left;
+  border: 1px solid transparent;
+  background: #eef4ea;
+  border-radius: 10px;
+  padding: 0.55rem 0.65rem;
+  cursor: pointer;
+}
+
+.lesson-item:hover {
+  border-color: #b8c7b5;
+}
+
+.lesson-item.is-active {
+  background: #d8ecd7;
+  border-color: #9ec89f;
+  font-weight: 700;
+}
+
+.lesson-detail {
+  min-height: 0;
+  overflow: auto;
+  padding: 1rem 1.2rem;
+}
+
+.lesson-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.lesson-summary {
+  margin: 0.95rem 0 0.8rem;
+  color: var(--text-soft);
+}
+
+.lesson-block {
+  margin-top: 0.95rem;
+}
+
+.lesson-block h3 {
+  font-size: 0.93rem;
+  margin-bottom: 0.4rem;
+}
+
+.lesson-block pre {
+  margin: 0;
+  padding: 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #f6f8f4;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+
+.primary-button,
+.copy-button,
+.ghost-button,
+.mobile-tab {
+  border-radius: 10px;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.primary-button {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  padding: 0.5rem 0.7rem;
+}
+
+.primary-button:hover {
+  filter: brightness(1.03);
+}
+
+.ghost-button {
+  background: #ffffff;
+  border-color: #a7b7a5;
+  padding: 0.45rem 0.65rem;
+}
+
+.workspace-region {
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.mobile-switch {
+  display: none;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.3rem;
+  gap: 0.4rem;
+}
+
+.mobile-tab {
+  flex: 1;
+  border-color: var(--border);
+  background: #f2f5f0;
+  padding: 0.5rem 0.4rem;
+}
+
+.mobile-tab.is-active {
+  background: #dbebdb;
+  border-color: #95ba98;
+  font-weight: 700;
+}
+
+.workspace {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr var(--splitter-size) 1fr;
+}
+
+.workspace-pane {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.editor-pane,
+.preview-pane {
+  height: 100%;
+  min-height: 0;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.pane-header {
+  padding: 0.75rem 0.9rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+}
+
+.pane-header-wrap {
+  flex-wrap: wrap;
+}
+
+.editor-actions {
+  display: flex;
+  gap: 0.32rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.copy-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border-color: #a6b5a4;
+  background: #ffffff;
+  padding: 0.3rem 0.45rem;
+  font-size: 0.8rem;
+  line-height: 1.1;
+  min-height: 30px;
+}
+
+.copy-button:hover {
+  background: #f5f9f2;
+}
+
+.clear-button {
+  border-color: #d1b7b7;
+  background: #fff4f4;
+}
+
+.clear-button:hover {
+  background: #ffe7e7;
+}
+
+.editor-input {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  flex: 1;
+  resize: none;
+  border: 0;
+  outline: none;
+  padding: 0.95rem;
+  background: #f7faf4;
+  color: var(--text-main);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.preview-content {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 0.95rem;
+  line-height: 1.5;
+}
+
+.preview-content > :first-child {
+  margin-top: 0;
+}
+
+.preview-content table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.preview-content th,
+.preview-content td {
+  border: 1px solid var(--border);
+  padding: 0.35rem 0.45rem;
+}
+
+.preview-content pre {
+  padding: 0.65rem;
+  border-radius: 10px;
+  background: #eff4ec;
+  overflow: auto;
+}
+
+.preview-content blockquote {
+  margin-left: 0;
+  padding-left: 0.75rem;
+  border-left: 4px solid #a4c8a4;
+  color: #3f4f3b;
+}
+
+.preview-content hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 1.1rem 0;
+}
+
+.sr-only {
+  border: 0;
+  clip: rect(0 0 0 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  width: 1px;
+}
+
+@media (max-width: 980px) {
+  .top-panel-content {
+    grid-template-columns: 1fr;
+  }
+
+  .lesson-list {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+@media (max-width: 760px) {
+  .app-shell {
+    padding: 0.5rem;
+  }
+
+  .mobile-switch {
+    display: flex;
+  }
+
+  .workspace {
+    display: block;
+  }
+
+  .workspace-pane {
+    height: 100%;
+  }
+
+  .workspace-pane.mobile-hidden {
+    display: none;
+  }
+
+  .splitter-vertical {
+    display: none;
+  }
+}
